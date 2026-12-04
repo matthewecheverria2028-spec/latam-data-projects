@@ -1,38 +1,37 @@
 # Latin American Sovereign Debt Risk Dashboard
 
-**A SQL- and Power BI-driven screen of external debt risk across 17 Latin American and Caribbean economies (2010–2022).**
+**A SQL and Power BI screen of external debt risk across 17 Latin American and Caribbean economies (2010-2022).**
 
 ## Key Finding
 
-Debt risk in the region is multidimensional — the country with the highest overall debt burden (Suriname) is not the same country with the highest refinancing risk (Argentina) or the highest debt-service strain (Colombia). A single debt-to-GDP ranking would miss all of this. The analysis also finds no simple region-wide relationship between debt burden and GDP growth — the most extreme data point (Guyana) is explained by a country-specific event (its 2020-onward offshore oil boom) rather than a general pattern.
+Which country looks riskiest depends on how risk is measured. Suriname has the highest overall debt burden, Argentina the highest refinancing risk, and Colombia the heaviest debt service. A single debt ranking would miss two of the three. There is also no simple region-wide link between debt and GDP growth: the most extreme point, Guyana, reflects its offshore oil boom from 2020 on, not its debt.
 
 ## Dashboard
 
 ![Dashboard screenshot](./dashboard_screenshot.png)
 
-*(Built in Power BI. Interactive .pbix file not included since it was built on a school-managed account; screenshot above reflects the finished, interactive version.)*
+*(Built in Power BI. The .pbix file isn't included because it was built on a school-managed account.)*
 
 ## Data & Method
 
-- **Source:** World Bank International Debt Statistics & World Development Indicators, pulled via the `wbgapi` Python package
-- **Sample:** 17 LAC economies, 2010–2022
-- **Pipeline:** Python → SQLite database → SQL queries (including window functions for year-over-year change) → exported dataset → Power BI dashboard
+- **Source:** World Bank International Debt Statistics and World Development Indicators, pulled with the `wbgapi` Python package
+- **Sample:** 17 LAC economies, 2010-2022. Chile, Costa Rica, Panama and Uruguay had no debt data, so they stay blank in the table and the queries filter them out.
+- **Pipeline:** Python, then a SQLite database, then SQL queries (including a window function for year-over-year change), then an exported table for Power BI
 - **Indicators:** External debt (% of GNI), short-term debt (% of total external debt), debt service (% of exports), GDP growth, inflation
 
 ## SQL Queries
 
-The analysis is built on four core queries (see the notebook for full SQL):
-1. Current debt burden ranking by country
-2. Year-over-year change in debt service burden (window function)
-3. Refinancing risk classification (short-term debt exposure, flagged Lower/Moderate/Elevated)
-4. Debt burden vs. GDP growth, country-level averages
+1. Debt burden ranking in the most recent year
+2. Year-over-year change in debt service (window function)
+3. Refinancing risk flag based on short-term debt share (Lower / Moderate / Elevated)
+4. Average debt burden vs. average GDP growth by country
 
 ## Files
 
-- [`lac_debt_sql_powerbi.ipynb`](./lac_debt_sql_powerbi.ipynb) — full pipeline: data pull, SQL database creation, all four queries, Power BI export
-- [`debt_risk_brief.md`](./debt_risk_brief.md) — full written findings brief
-- `dashboard_screenshot.png` — screenshot of the finished Power BI dashboard
+- [`lac_debt_sql_powerbi.ipynb`](./lac_debt_sql_powerbi.ipynb): data pull, SQL database, all four queries, Power BI export
+- [`debt_risk_brief.md`](./debt_risk_brief.md): written findings brief
+- `dashboard_screenshot.png`: screenshot of the Power BI dashboard
 
 ## Caveats
 
-This is a public-data risk screen, not a full sovereign credit analysis — it does not account for currency composition of debt, maturity profiles beyond short/long-term, or market access. See the full brief for details.
+This is a risk screen from public data, not a full debt sustainability analysis. It doesn't account for the currency the debt is in, detailed maturity profiles, or market access. See the brief for more.
